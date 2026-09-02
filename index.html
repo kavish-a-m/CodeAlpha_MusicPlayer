@@ -3,268 +3,601 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="CodeAlpha Modern Music Player - An ultra-sleek, glassmorphic web music player with real-time visualizer, equalizer, and procedural audio synthesis.">
-    <title>Aura Beats | Modern Web Music Player</title>
-    
+    <meta name="description" content="SoundSphere - Next-Gen 3D Audio Space & Streaming Studio. Experience studio-grade procedural audio synthesis, synchronized lyrics, 3-band equalizer, and spatial soundscapes in a minimalist OLED velvet interface.">
+    <title>SoundSphere | 3D Audio & Streaming Studio</title>
+
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-    
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
     <!-- Stylesheet -->
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <!-- Dynamic Ambient Aura Light Background -->
-    <div class="ambient-glow" id="ambientGlow"></div>
 
-    <!-- Main Music Player Container -->
-    <main class="app-container" id="appContainer">
-        
-        <!-- Header Bar -->
-        <header class="player-header">
-            <div class="brand-badge">
-                <div class="brand-icon">
-                    <svg viewBox="0 0 24 24">
-                        <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/>
-                    </svg>
-                </div>
-                <div class="brand-info">
-                    <h1>AuraBeats</h1>
-                    <span>CodeAlpha Edition</span>
-                </div>
-            </div>
+    <!-- Main SoundSphere Dashboard Container -->
+    <div class="soundsphere-app" id="soundsphereApp">
 
-            <div class="header-actions">
-                <button class="header-btn" id="btnShortcutsHelp" title="Keyboard Shortcuts">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-                        <path d="M20 5H4c-1.1 0-1.99.9-1.99 2L2 17c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm-9 3h2v2h-2V8zm0 3h2v2h-2v-2zM8 8h2v2H8V8zm0 3h2v2H8v-2zm-1 2H5v-2h2v2zm0-3H5V8h2v2zm9 7H8v-2h8v2zm0-4h-2v-2h2v2zm0-3h-2V8h2v2zm3 3h-2v-2h2v2zm0-3h-2V8h2v2z"/>
-                    </svg>
-                    <span>Keys</span>
-                </button>
-            </div>
-        </header>
-
-        <!-- Left Column: Visual Showcase & Playback Controls -->
-        <section class="player-main" aria-label="Playback Controller">
-            <!-- Vinyl & Album Art Stage -->
-            <div class="album-showcase">
-                <!-- Rotating Vinyl Disc -->
-                <div class="vinyl-disc" id="vinylDisc">
-                    <div class="vinyl-grooves">
-                        <div class="vinyl-center" id="vinylCenter"></div>
+        <!-- ==========================================================================
+             1. LEFT SIDEBAR: SoundSphere Navigation & Studio Library
+             ========================================================================== -->
+        <aside class="soundsphere-sidebar" aria-label="SoundSphere Navigation">
+            <!-- Brand & Main Nav Box -->
+            <div class="sidebar-brand-box">
+                <!-- SoundSphere Orbital Sound Waves Logo -->
+                <div class="soundsphere-logo" id="brandLogoHome" role="button" tabindex="0" title="SoundSphere Home">
+                    <div class="sphere-icon-wrap">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c3.87 0 7 3.13 7 7s-3.13 7-7 7-7-3.13-7-7 3.13-7 7-7zm0 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8zm0 2.5a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3z"/>
+                        </svg>
+                    </div>
+                    <div class="soundsphere-brand-text">
+                        <span class="brand-name">SoundSphere</span>
+                        <span class="brand-tagline">3D Audio Studio</span>
                     </div>
                 </div>
 
-                <!-- Front Glassmorphic Album Artwork -->
-                <div class="album-art-wrapper">
-                    <img src="assets/images/synthwave.jpg" alt="Album Cover Art" id="albumArt" class="album-art-img">
-                    <div class="album-badge" id="albumBadge">SYNTH</div>
-                    <button class="like-btn-overlay" id="btnLike" title="Add to Favorites" aria-label="Favorite Track">
-                        <svg viewBox="0 0 24 24" id="likeIcon">
-                            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                <!-- Nav List -->
+                <ul class="sidebar-nav-list">
+                    <li>
+                        <button class="nav-link active" id="navBtnHome" title="Home Studio">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M12 3L2 12h3v8h6v-6h2v6h6v-8h3L12 3z"/>
+                            </svg>
+                            <span>Home Studio</span>
+                        </button>
+                    </li>
+                    <li>
+                        <button class="nav-link" id="navBtnSearch" title="Explore Spaces">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
+                            </svg>
+                            <span>Explore Spaces</span>
+                        </button>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Studio Library Box -->
+            <div class="sidebar-library-box">
+                <div class="library-header">
+                    <button class="library-header-btn" id="btnYourLibrary" title="Your SoundSpaces">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M4 6H2v14c0 1.1.9 2 2 2h14v-2H4V6zm16-4H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H8V4h12v12z"/>
                         </svg>
+                        <span>SoundSpaces</span>
+                    </button>
+                    <button class="library-action-btn" id="btnCreatePlaylist" title="Create New SoundSpace">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/>
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Filter Chips -->
+                <div class="library-chips">
+                    <button class="chip-btn active" data-filter="all">All</button>
+                    <button class="chip-btn" data-filter="playlists">Spaces</button>
+                    <button class="chip-btn" data-filter="artists">Artists</button>
+                </div>
+
+                <!-- Scrollable SoundSpaces List -->
+                <div class="library-items-scroll" id="sidebarPlaylistList">
+                    <!-- Dynamic SoundSpace items rendered by JS -->
+                </div>
+
+                <!-- Local Audio File Dropzone -->
+                <div class="sidebar-dropzone" id="sidebarDropzone" title="Import Local Audio Files">
+                    <input type="file" id="localFileInput" accept="audio/*" multiple style="display: none;">
+                    <span>⚡ Drop audio files or <strong>import</strong></span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- ==========================================================================
+             2. CENTER MAIN STAGE (Dynamic Views)
+             ========================================================================== -->
+        <main class="soundsphere-main" aria-label="Studio Canvas">
+            <!-- Dynamic OLED Glow Backdrop -->
+            <div class="dynamic-header-glow" id="headerGlow"></div>
+
+            <!-- Top Sticky Navbar -->
+            <header class="top-navbar" id="topNavbar">
+                <div class="top-nav-left">
+                    <div class="nav-history-btns">
+                        <button class="history-btn" id="btnNavBack" title="Back">
+                            <svg viewBox="0 0 24 24"><path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg>
+                        </button>
+                        <button class="history-btn" id="btnNavForward" title="Forward">
+                            <svg viewBox="0 0 24 24"><path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg>
+                        </button>
+                    </div>
+
+                    <!-- Search Studio Pill -->
+                    <div class="search-pill-container" id="searchPillContainer">
+                        <svg class="search-pill-icon" viewBox="0 0 24 24">
+                            <path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
+                        </svg>
+                        <input type="text" class="search-pill-input" id="globalSearchInput" placeholder="Search SoundSpaces, tracks, creators..." aria-label="Search SoundSphere">
+                        <button class="search-pill-clear" id="searchClearBtn">&times;</button>
+                    </div>
+                </div>
+
+                <div class="top-nav-right">
+                    <button class="top-add-songs-btn" id="btnTopImportAudio" title="Add / Upload Songs">
+                        <svg viewBox="0 0 24 24" style="width: 16px; height: 16px; fill: currentColor;"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+                        <span>Add Songs</span>
+                    </button>
+                    <button class="theme-toggle-btn" id="btnThemeToggle" title="Switch Theme (Dark / Light)">
+                        <svg class="theme-icon-sun" id="themeIconSun" viewBox="0 0 24 24" style="display: none;"><path d="M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zM2 13h2c.55 0 1-.45 1-1s-.45-1-1-1H2c-.55 0-1 .45-1 1s.45 1 1 1zm18 0h2c.55 0 1-.45 1-1s-.45-1-1-1h-2c-.55 0-1 .45-1 1s.45 1 1 1zM11 2v2c0 .55.45 1 1 1s1-.45 1-1V2c0-.55-.45-1-1-1s-1 .45-1 1zm0 18v2c0 .55.45 1 1 1s1-.45 1-1v-2c0-.55-.45-1-1-1s-1 .45-1 1zM5.99 4.58a.996.996 0 0 0-1.41 0 .996.996 0 0 0 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.03 0-1.41L5.99 4.58zm12.37 12.37a.996.996 0 0 0-1.41 0 .996.996 0 0 0 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.03 0-1.41l-1.06-1.06zm1.06-10.96a.996.996 0 0 0 0-1.41.996.996 0 0 0-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06zM7.05 18.36a.996.996 0 0 0 0-1.41.996.996 0 0 0-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06z"/></svg>
+                        <svg class="theme-icon-moon" id="themeIconMoon" viewBox="0 0 24 24"><path d="M12.3 2a10 10 0 0 0-1.9 19.8 10 10 0 0 0 11.6-11.6A10 10 0 0 0 12.3 2z"/></svg>
+                        <span id="themeLabel">Dark</span>
+                    </button>
+                    <div class="studio-format-badge">
+                        <span class="studio-pulse-dot"></span>
+                        <span>24-bit Lossless</span>
+                    </div>
+                    <button class="icon-btn-round" id="btnShortcuts" title="Keyboard Shortcuts">
+                        <svg viewBox="0 0 24 24"><path d="M20 5H4c-1.1 0-1.99.9-1.99 2L2 17c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm-9 3h2v2h-2V8zm0 3h2v2h-2v-2zM8 8h2v2H8V8zm0 3h2v2H8v-2zm-1 2H5v-2h2v2zm0-3H5V8h2v2zm9 7H8v-2h8v2zm0-4h-2v-2h2v2zm0-3h-2V8h2v2zm3 3h-2v-2h2v2zm0-3h-2V8h2v2z"/></svg>
+                    </button>
+                    <button class="user-profile-btn" id="btnUserProfile" title="Studio Account">
+                        <div class="user-avatar">S</div>
+                        <span>Studio</span>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Scrollable Content Canvas -->
+            <div class="view-scroll-container" id="viewScrollContainer">
+                <div class="view-content-wrapper" id="viewContentWrapper">
+                    
+                    <!-- ==========================================================
+                         VIEW A: HOME STUDIO VIEW
+                         ========================================================== -->
+                    <div id="homeView" class="spa-view">
+                        <!-- Hero Add Songs / Dropzone Banner -->
+                        <div class="home-upload-card" id="homeUploadCard" title="Drag & Drop Audio Files or Click to Add Songs">
+                            <div class="home-upload-content">
+                                <div class="upload-icon-circle">
+                                    <svg viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+                                </div>
+                                <div>
+                                    <div class="upload-title">Add Your Audio Tracks</div>
+                                    <div class="upload-desc">Drop your audio files here (.mp3, .wav, .flac, .ogg, .aac) or click Browse to start your music library.</div>
+                                </div>
+                            </div>
+                            <button class="btn-primary" id="btnHomeBrowseAudio">
+                                <svg viewBox="0 0 24 24" style="width: 16px; height: 16px; fill: currentColor; margin-right: 6px;"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+                                <span>Browse Audio Files</span>
+                            </button>
+                        </div>
+
+                        <!-- Greeting & 6 Quick Jump SoundSpaces -->
+                        <div class="home-greeting-section">
+                            <h1 class="home-greeting-title" id="homeGreetingTitle">SoundSphere Studio</h1>
+                            <div class="quick-jump-grid" id="quickJumpGrid">
+                                <!-- 6 Quick Cards rendered by JS -->
+                            </div>
+                        </div>
+
+                        <!-- Section: Studio Exclusives -->
+                        <section class="home-section">
+                            <div class="section-header">
+                                <h2 class="section-title">Featured SoundSpaces</h2>
+                                <button class="section-see-all">Show all</button>
+                            </div>
+                            <div class="cards-grid" id="madeForYouGrid"></div>
+                        </section>
+
+                        <!-- Section: Spatial Master Hits -->
+                        <section class="home-section">
+                            <div class="section-header">
+                                <h2 class="section-title">Master Audio Tracks</h2>
+                                <button class="section-see-all">Show all</button>
+                            </div>
+                            <div class="cards-grid" id="todayHitsGrid"></div>
+                        </section>
+
+                        <!-- Section: Featured Artists -->
+                        <section class="home-section">
+                            <div class="section-header">
+                                <h2 class="section-title">Top SoundSphere Creators</h2>
+                                <button class="section-see-all">Show all</button>
+                            </div>
+                            <div class="cards-grid" id="popularArtistsGrid"></div>
+                        </section>
+                    </div>
+
+                    <!-- ==========================================================
+                         VIEW B: SEARCH / BROWSE SOUNDSPACES
+                         ========================================================== -->
+                    <div id="searchView" class="spa-view" style="display: none;">
+                        <div id="browseCategoriesContainer">
+                            <h2 class="section-title" style="margin-top: 12px;">Explore Sound Categories</h2>
+                            <div class="browse-categories-grid" id="categoriesGrid">
+                                <!-- Rendered dynamically by JS -->
+                            </div>
+                        </div>
+
+                        <div id="searchResultsContainer" class="search-results-section" style="display: none;">
+                            <!-- Top result & Song table -->
+                            <div class="search-top-grid">
+                                <div id="searchTopResult"></div>
+                                <div id="searchTopSongs"></div>
+                            </div>
+
+                            <section class="home-section" id="searchMatchedPlaylistsSection">
+                                <h2 class="section-title">SoundSpaces</h2>
+                                <div class="cards-grid" id="searchPlaylistsGrid"></div>
+                            </section>
+                        </div>
+                    </div>
+
+                    <!-- ==========================================================
+                         VIEW C: SOUNDSPACE DETAIL VIEW
+                         ========================================================== -->
+                    <div id="playlistView" class="spa-view" style="display: none;">
+                        <!-- Hero Banner -->
+                        <div class="playlist-hero-banner" id="playlistHeroBanner">
+                            <div id="playlistHeroCoverWrap"></div>
+                            <div class="playlist-hero-info">
+                                <span class="playlist-type-tag" id="playlistHeroType">SOUNDSPACE</span>
+                                <h1 class="playlist-hero-title" id="playlistHeroTitle">SoundSphere Master Hits</h1>
+                                <p class="playlist-hero-desc" id="playlistHeroDesc">The premier 3D procedural audio tracks and master spatial mixes.</p>
+                                <div class="playlist-hero-meta">
+                                    <strong id="playlistHeroOwner">SoundSphere Studio</strong>
+                                    <span>•</span>
+                                    <span id="playlistHeroStats">8 tracks, 24 min</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Action Bar -->
+                        <div class="playlist-actions-bar">
+                            <button class="btn-hero-play" id="btnPlaylistPlayAll" title="Play SoundSpace">
+                                <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                            </button>
+                            <button class="action-icon-btn" id="btnPlaylistLike" title="Save to Liked Spaces">
+                                <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                            </button>
+                        </div>
+
+                        <!-- Studio Track Table -->
+                        <table class="track-table">
+                            <thead>
+                                <tr class="track-table-header">
+                                    <th class="th-num">#</th>
+                                    <th>Track Title</th>
+                                    <th>Album / SoundSpace</th>
+                                    <th>Format / BPM</th>
+                                    <th class="th-duration">⏱</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody id="playlistTracksTableBody">
+                                <!-- Dynamic Track rows rendered by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- ==========================================================
+                         VIEW D: ARTIST STUDIO VIEW
+                         ========================================================== -->
+                    <div id="artistView" class="spa-view" style="display: none;">
+                        <div class="playlist-hero-banner" id="artistHeroBanner">
+                            <div class="playlist-hero-info">
+                                <span class="playlist-type-tag">VERIFIED CREATOR ✓</span>
+                                <h1 class="playlist-hero-title" id="artistHeroName">The Midnight Cyber</h1>
+                                <p class="playlist-hero-desc" id="artistHeroListeners">4,129,880 monthly listeners</p>
+                            </div>
+                        </div>
+
+                        <div class="playlist-actions-bar">
+                            <button class="btn-hero-play" id="btnArtistPlayAll" title="Play Creator Audio">
+                                <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                            </button>
+                        </div>
+
+                        <h2 class="section-title" style="margin-bottom: 16px;">Popular Studio Tracks</h2>
+                        <table class="track-table">
+                            <tbody id="artistTracksTableBody"></tbody>
+                        </table>
+                    </div>
+
+                    <!-- ==========================================================
+                         VIEW E: LIVE SYNCED LYRICS & 3D AUDIO VISUALIZER
+                         ========================================================== -->
+                    <div id="lyricsView" class="spa-view" style="display: none;">
+                        <div class="lyrics-view-wrapper">
+                            <!-- Lyrics Dynamic Scroller -->
+                            <div class="lyrics-container" id="lyricsContainer">
+                                <!-- Synced Lines rendered and scrolled by JS -->
+                            </div>
+
+                            <!-- Live Audio Visualizer Spectrum -->
+                            <div class="lyrics-visualizer-panel">
+                                <div>
+                                    <h3 style="font-size: 1.1rem; font-weight: 800; margin-bottom: 4px;">Live Audio Spectrum</h3>
+                                    <p style="font-size: 0.78rem; color: var(--text-muted);">Real-time frequency & 3D waveform analyzer</p>
+                                </div>
+                                <canvas id="visualizerCanvas" class="visualizer-canvas"></canvas>
+                                <div class="viz-controls">
+                                    <div class="viz-mode-group">
+                                        <button class="viz-btn active" data-mode="bars" id="btnVizBars">Bars</button>
+                                        <button class="viz-btn" data-mode="circular" id="btnVizCirc">Radial</button>
+                                        <button class="viz-btn" data-mode="wave" id="btnVizWave">Wave</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </main>
+
+        <!-- ==========================================================================
+             3. RIGHT STUDIO PANEL (Now Playing / Queue / Equalizer)
+             ========================================================================== -->
+        <aside class="soundsphere-right-panel" id="rightPanel" aria-label="Studio Monitor">
+            <div class="right-panel-header">
+                <h3 class="right-panel-title" id="rightPanelTitle">Studio Monitor</h3>
+                <button class="action-icon-btn" id="btnCloseRightPanel" title="Close Panel">
+                    <svg viewBox="0 0 24 24" style="width: 18px; height: 18px;"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+                </button>
+            </div>
+
+            <!-- Current Track Showcase -->
+            <div class="right-now-playing-card">
+                <img src="assets/images/synthwave.jpg" alt="Track Cover" class="right-track-art" id="rightTrackArt">
+                <div class="right-track-meta">
+                    <div>
+                        <div class="right-track-title" id="rightTrackTitle">Neon Horizon 1984</div>
+                        <div class="right-track-artist" id="rightTrackArtist">The Midnight Cyber</div>
+                    </div>
+                    <button class="player-heart-btn" id="rightBtnLike" title="Save Track">
+                        <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
                     </button>
                 </div>
             </div>
 
-            <!-- Track Metadata Header -->
-            <div class="track-meta">
-                <h2 class="track-title" id="trackTitle">Neon Horizon 1984</h2>
-                <p class="track-artist" id="trackArtist">CodeAlpha Synth Collective</p>
-                <div class="track-badge-tag" id="trackGenre">Synthwave / Retrowave</div>
-            </div>
-
-            <!-- Real-time Audio Visualizer Canvas -->
-            <div class="visualizer-container">
-                <canvas id="visualizerCanvas" class="visualizer-canvas"></canvas>
-                <div class="visualizer-mode-switch">
-                    <button class="viz-mode-btn active" data-mode="bars" id="btnVizBars">Bars</button>
-                    <button class="viz-mode-btn" data-mode="circular" id="btnVizCirc">Radial</button>
-                    <button class="viz-mode-btn" data-mode="wave" id="btnVizWave">Wave</button>
+            <!-- About Artist Card -->
+            <div class="about-artist-card" id="rightAboutArtistCard">
+                <img src="assets/images/synthwave.jpg" alt="Artist Header" class="about-artist-img" id="rightAboutArtistImg">
+                <div class="about-artist-body">
+                    <div class="about-artist-name" id="rightAboutArtistName">The Midnight Cyber</div>
+                    <div class="about-artist-listeners" id="rightAboutArtistListeners">4.1M monthly listeners</div>
+                    <p class="about-artist-bio" id="rightAboutArtistBio">Pioneering retro-futuristic spatial soundscapes with analogue modular synths.</p>
                 </div>
             </div>
 
-            <!-- Timeline & Seekbar -->
-            <div class="timeline-section">
-                <div class="timeline-bar-wrapper" id="timelineBar" role="slider" aria-label="Audio Timeline" tabindex="0">
-                    <div class="timeline-progress" id="timelineProgress"></div>
+            <!-- Next In Queue -->
+            <div class="queue-box">
+                <div class="queue-box-header">
+                    <span style="font-weight: 700; font-size: 0.85rem;">Next In Queue</span>
+                    <button id="btnClearQueue" style="background: none; border: none; color: var(--text-muted); font-size: 0.74rem; cursor: pointer;">Clear</button>
                 </div>
-                <div class="timeline-time">
-                    <span id="currentTime">0:00</span>
-                    <span id="totalDuration">3:00</span>
-                </div>
-            </div>
-
-            <!-- Playback Controls Cluster -->
-            <div class="controls-cluster">
-                <button class="control-btn" id="btnShuffle" title="Shuffle" aria-label="Shuffle playback">
-                    <svg viewBox="0 0 24 24">
-                        <path d="M10.59 9.17L5.41 4 4 5.41l5.17 5.17 1.42-1.41zM14.5 4l2.04 2.04L4 18.59 5.41 20 17.96 7.46 20 9.5V4h-5.5zm.33 9.41l-1.41 1.41 3.13 3.13L14.5 20H20v-5.5l-2.04 2.04-3.13-3.13z"/>
-                    </svg>
-                </button>
-
-                <button class="control-btn" id="btnPrev" title="Previous Track" aria-label="Previous Track">
-                    <svg viewBox="0 0 24 24">
-                        <path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/>
-                    </svg>
-                </button>
-
-                <button class="control-btn btn-play-pause" id="btnPlayPause" title="Play or Pause" aria-label="Play or Pause Track">
-                    <svg viewBox="0 0 24 24" id="playPauseIcon">
-                        <path d="M8 5v14l11-7z"/>
-                    </svg>
-                </button>
-
-                <button class="control-btn" id="btnNext" title="Next Track" aria-label="Next Track">
-                    <svg viewBox="0 0 24 24">
-                        <path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/>
-                    </svg>
-                </button>
-
-                <button class="control-btn active" id="btnRepeat" title="Repeat Mode" aria-label="Repeat Playback">
-                    <svg viewBox="0 0 24 24" id="repeatIcon">
-                        <path d="M7 7h10v3l4-4-4-4v3H5v6h2V7zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2v4z"/>
-                    </svg>
-                </button>
-            </div>
-
-            <!-- Volume & Speed Controls -->
-            <div class="secondary-controls">
-                <div class="volume-cluster">
-                    <button class="control-btn" id="btnMute" title="Mute/Unmute" style="width:32px;height:32px;">
-                        <svg viewBox="0 0 24 24" id="volumeIcon">
-                            <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>
-                        </svg>
-                    </button>
-                    <input type="range" min="0" max="1" step="0.01" value="0.8" class="volume-slider" id="volumeSlider" aria-label="Volume Slider">
-                </div>
-
-                <div>
-                    <button class="speed-select-btn" id="btnSpeed" title="Change Playback Speed">1.0x</button>
-                </div>
-            </div>
-        </section>
-
-        <!-- Right Column: Interactive Playlist & Equalizer Panel -->
-        <aside class="player-sidebar" aria-label="Playlist & Sound Presets">
-            <div class="sidebar-header">
-                <div class="sidebar-title">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                        <path d="M15 6H3v2h12V6zm0 4H3v2h12v-2zM3 16h8v-2H3v2zM17 6v8.18c-.31-.11-.65-.18-1-.18-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3V8h3V6h-5z"/>
-                    </svg>
-                    <span id="sidebarSectionTitle">Queue</span>
-                </div>
-
-                <nav class="tab-nav">
-                    <button class="tab-btn active" id="tabPlaylist" data-target="playlistSection">Playlist</button>
-                    <button class="tab-btn" id="tabEqualizer" data-target="equalizerSection">Equalizer</button>
-                </nav>
-            </div>
-
-            <!-- TAB 1: Playlist & Queue Section -->
-            <div id="playlistSection" class="tab-content">
-                <!-- Search bar -->
-                <div class="search-wrapper">
-                    <svg class="search-icon" viewBox="0 0 24 24">
-                        <path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
-                    </svg>
-                    <input type="text" class="search-input" id="searchInput" placeholder="Search tracks, artists..." aria-label="Search Tracks">
-                </div>
-
-                <!-- Scrollable Track List -->
-                <div class="playlist-scroll" id="playlistContainer" style="margin-top: 12px;">
-                    <!-- Track items rendered dynamically by JS -->
-                </div>
-
-                <!-- Drag-and-drop / File Upload -->
-                <div class="upload-dropzone" id="dropzone" style="margin-top: 12px;">
-                    <input type="file" id="fileInput" accept="audio/*" multiple style="display: none;">
-                    <p>📁 Drop your music files here or <span>browse</span></p>
+                <div class="queue-list" id="rightQueueList">
+                    <!-- Up Next Queue Items rendered by JS -->
                 </div>
             </div>
 
-            <!-- TAB 2: 3-Band Equalizer & Presets -->
-            <div id="equalizerSection" class="tab-content equalizer-panel">
-                <div class="eq-presets">
-                    <button class="eq-preset-btn active" data-preset="flat">Flat</button>
-                    <button class="eq-preset-btn" data-preset="bass">Bass Boost</button>
-                    <button class="eq-preset-btn" data-preset="vocal">Vocal</button>
-                    <button class="eq-preset-btn" data-preset="electronic">Electronic</button>
-                    <button class="eq-preset-btn" data-preset="rock">Rock</button>
+            <!-- 3-Band Studio Equalizer -->
+            <div class="equalizer-box">
+                <div style="font-weight: 700; font-size: 0.85rem; margin-bottom: 10px;">Studio Equalizer</div>
+                <div class="eq-presets-chips">
+                    <button class="eq-preset-chip active" data-preset="flat">Flat</button>
+                    <button class="eq-preset-chip" data-preset="bass">Bass Boost</button>
+                    <button class="eq-preset-chip" data-preset="vocal">Vocal</button>
+                    <button class="eq-preset-chip" data-preset="electronic">Club Electronic</button>
+                    <button class="eq-preset-chip" data-preset="rock">Rock Stage</button>
                 </div>
-
                 <div class="eq-sliders-row">
-                    <div class="eq-slider-col">
-                        <span id="bassValue">0 dB</span>
-                        <input type="range" min="-12" max="12" step="1" value="0" orient="vertical" class="eq-slider-vertical" id="eqBassSlider" aria-label="Bass Gain">
-                        <span>Bass (250Hz)</span>
+                    <div class="eq-col">
+                        <span class="eq-val" id="eqBassVal">0dB</span>
+                        <input type="range" min="-12" max="12" step="1" value="0" class="eq-slider" id="eqBassSlider" aria-label="Bass">
+                        <span class="eq-label">Bass</span>
                     </div>
-
-                    <div class="eq-slider-col">
-                        <span id="midValue">0 dB</span>
-                        <input type="range" min="-12" max="12" step="1" value="0" orient="vertical" class="eq-slider-vertical" id="eqMidSlider" aria-label="Mid Gain">
-                        <span>Mid (1.5kHz)</span>
+                    <div class="eq-col">
+                        <span class="eq-val" id="eqMidVal">0dB</span>
+                        <input type="range" min="-12" max="12" step="1" value="0" class="eq-slider" id="eqMidSlider" aria-label="Mid">
+                        <span class="eq-label">Mid</span>
                     </div>
-
-                    <div class="eq-slider-col">
-                        <span id="trebleValue">0 dB</span>
-                        <input type="range" min="-12" max="12" step="1" value="0" orient="vertical" class="eq-slider-vertical" id="eqTrebleSlider" aria-label="Treble Gain">
-                        <span>Treble (4kHz)</span>
+                    <div class="eq-col">
+                        <span class="eq-val" id="eqTrebleVal">0dB</span>
+                        <input type="range" min="-12" max="12" step="1" value="0" class="eq-slider" id="eqTrebleSlider" aria-label="Treble">
+                        <span class="eq-label">Treble</span>
                     </div>
                 </div>
             </div>
         </aside>
-    </main>
 
-    <!-- Keyboard Shortcuts Modal Dialog -->
-    <div class="shortcuts-popover" id="shortcutsPopover" role="dialog" aria-modal="true" aria-labelledby="shortcutsTitle">
-        <div class="shortcuts-header">
-            <h3 class="shortcuts-title" id="shortcutsTitle">Keyboard Shortcuts</h3>
-            <button class="close-popover-btn" id="btnCloseShortcuts" aria-label="Close shortcuts dialog">&times;</button>
-        </div>
-        <div class="shortcuts-grid">
-            <div class="shortcut-item">
-                <span>Play / Pause</span>
-                <span class="kbd-key">Space</span>
+        <!-- ==========================================================================
+             4. FLOATING VELVET BOTTOM PLAYER DOCK
+             ========================================================================== -->
+        <footer class="soundsphere-dock" aria-label="Audio Playback Controller">
+            <!-- Left: Current Track Meta -->
+            <div class="player-left">
+                <img src="assets/images/synthwave.jpg" alt="Now Playing Thumbnail" class="player-thumb" id="playerThumb">
+                <div class="player-meta">
+                    <div class="player-title" id="playerTitle">Neon Horizon 1984</div>
+                    <div class="player-artist" id="playerArtist">The Midnight Cyber</div>
+                </div>
+                <button class="player-heart-btn" id="playerBtnHeart" title="Add to Liked Space">
+                    <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                </button>
             </div>
-            <div class="shortcut-item">
-                <span>Next Track</span>
-                <span class="kbd-key">N</span>
+
+            <!-- Center: Controls & Timeline -->
+            <div class="player-center">
+                <div class="playback-controls">
+                    <button class="control-btn" id="btnShuffle" title="Shuffle">
+                        <svg viewBox="0 0 24 24"><path d="M10.59 9.17L5.41 4 4 5.41l5.17 5.17 1.42-1.41zM14.5 4l2.04 2.04L4 18.59 5.41 20 17.96 7.46 20 9.5V4h-5.5zm.33 9.41l-1.41 1.41 3.13 3.13L14.5 20H20v-5.5l-2.04 2.04-3.13-3.13z"/></svg>
+                    </button>
+                    <button class="control-btn" id="btnPrev" title="Previous">
+                        <svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
+                    </button>
+                    <button class="btn-play-circle" id="btnPlayPause" title="Play or Pause">
+                        <svg viewBox="0 0 24 24" id="playPauseIcon"><path d="M8 5v14l11-7z"/></svg>
+                    </button>
+                    <button class="control-btn" id="btnNext" title="Next">
+                        <svg viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
+                    </button>
+                    <button class="control-btn active" id="btnRepeat" title="Repeat">
+                        <svg viewBox="0 0 24 24" id="repeatIcon"><path d="M7 7h10v3l4-4-4-4v3H5v6h2V7zm10 10H7v-3l-4 4 4 4v-3h12v-6h-2v4z"/></svg>
+                    </button>
+                </div>
+
+                <!-- High-Precision Seekbar -->
+                <div class="playback-timeline">
+                    <span class="time-stamp" id="timeCurrent">0:00</span>
+                    <div class="slider-bar-wrap" id="seekbarWrap" role="slider" aria-label="Playback timeline" tabindex="0">
+                        <div class="slider-track">
+                            <div class="slider-progress" id="seekProgress">
+                                <div class="slider-thumb"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <span class="time-stamp" id="timeTotal">3:00</span>
+                </div>
             </div>
-            <div class="shortcut-item">
-                <span>Previous Track</span>
-                <span class="kbd-key">P</span>
+
+            <!-- Right: Extra Controls & Volume -->
+            <div class="player-right">
+                <button class="right-control-btn" id="btnToggleLyrics" title="Live Synced Lyrics & Spectrum">
+                    <svg viewBox="0 0 24 24"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg>
+                </button>
+                <button class="right-control-btn" id="btnToggleQueue" title="Studio Queue & Equalizer">
+                    <svg viewBox="0 0 24 24"><path d="M15 6H3v2h12V6zm0 4H3v2h12v-2zM3 16h8v-2H3v2zM17 6v8.18c-.31-.11-.65-.18-1-.18-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3V8h3V6h-5z"/></svg>
+                </button>
+                <button class="right-control-btn" id="btnMute" title="Mute/Unmute">
+                    <svg viewBox="0 0 24 24" id="volumeIcon"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+                </button>
+                <div class="slider-bar-wrap volume-bar-wrap" id="volumeWrap" role="slider" aria-label="Volume slider" tabindex="0">
+                    <div class="slider-track">
+                        <div class="slider-progress" id="volumeProgress" style="width: 80%;">
+                            <div class="slider-thumb"></div>
+                        </div>
+                    </div>
+                </div>
             </div>
-            <div class="shortcut-item">
-                <span>Volume Up / Down</span>
-                <span class="kbd-key">↑ / ↓</span>
+        </footer>
+    </div>
+
+    <!-- ==========================================================================
+         5. MODALS & POPUPS
+         ========================================================================== -->
+    <!-- Create SoundSpace Modal -->
+    <div class="modal-backdrop" id="createPlaylistModal" role="dialog" aria-modal="true" aria-labelledby="modalPlaylistTitle">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3 class="modal-title" id="modalPlaylistTitle">Create SoundSpace</h3>
+                <button class="modal-close-btn" id="btnCloseCreatePlaylist">&times;</button>
             </div>
-            <div class="shortcut-item">
-                <span>Seek Back / Forward</span>
-                <span class="kbd-key">← / →</span>
+            <div class="form-group">
+                <label class="form-label" for="playlistNameInput">Space Name</label>
+                <input type="text" class="form-input" id="playlistNameInput" placeholder="My SoundSpace #1">
             </div>
-            <div class="shortcut-item">
-                <span>Mute Toggle</span>
-                <span class="kbd-key">M</span>
+            <div class="form-group">
+                <label class="form-label" for="playlistDescInput">Description</label>
+                <textarea class="form-textarea" id="playlistDescInput" rows="3" placeholder="Describe the sonic vibe of this SoundSpace."></textarea>
             </div>
-            <div class="shortcut-item">
-                <span>Favorite / Like</span>
-                <span class="kbd-key">L</span>
-            </div>
-            <div class="shortcut-item">
-                <span>Shuffle Toggle</span>
-                <span class="kbd-key">S</span>
+            <div class="modal-actions">
+                <button class="btn-secondary" id="btnCancelCreatePlaylist">Cancel</button>
+                <button class="btn-primary" id="btnSaveCreatePlaylist">Create Space</button>
             </div>
         </div>
     </div>
 
-    <!-- Toast Container -->
+    <!-- Keyboard Shortcuts Dialog -->
+    <div class="modal-backdrop" id="shortcutsModal" role="dialog" aria-modal="true" aria-labelledby="shortcutsTitle">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3 class="modal-title" id="shortcutsTitle">Studio Shortcuts</h3>
+                <button class="modal-close-btn" id="btnCloseShortcutsModal">&times;</button>
+            </div>
+            <div class="shortcuts-grid">
+                <div class="shortcut-row">
+                    <span>Play / Pause</span>
+                    <span class="kbd-badge">Space</span>
+                </div>
+                <div class="shortcut-row">
+                    <span>Next Track</span>
+                    <span class="kbd-badge">N</span>
+                </div>
+                <div class="shortcut-row">
+                    <span>Previous Track</span>
+                    <span class="kbd-badge">P</span>
+                </div>
+                <div class="shortcut-row">
+                    <span>Volume Up / Down</span>
+                    <span class="kbd-badge">↑ / ↓</span>
+                </div>
+                <div class="shortcut-row">
+                    <span>Seek 5s Back / Forward</span>
+                    <span class="kbd-badge">← / →</span>
+                </div>
+                <div class="shortcut-row">
+                    <span>Toggle Mute</span>
+                    <span class="kbd-badge">M</span>
+                </div>
+                <div class="shortcut-row">
+                    <span>Save to Liked Spaces</span>
+                    <span class="kbd-badge">L</span>
+                </div>
+                <div class="shortcut-row">
+                    <span>Toggle Shuffle</span>
+                    <span class="kbd-badge">S</span>
+                </div>
+                <div class="shortcut-row">
+                    <span>Lyrics & Visualizer</span>
+                    <span class="kbd-badge">T</span>
+                </div>
+                <div class="shortcut-row">
+                    <span>Close Windows</span>
+                    <span class="kbd-badge">Esc</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Studio Settings & Data Management Modal -->
+    <div class="modal-backdrop" id="studioSettingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3 class="modal-title" id="settingsTitle">Studio Settings & Data</h3>
+                <button class="modal-close-btn" id="btnCloseSettingsModal">&times;</button>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 16px; margin-bottom: 20px;">
+                <div style="background: rgba(128, 128, 128, 0.08); border-radius: var(--radius-md); padding: 16px; border: 1px solid var(--border-velvet);">
+                    <div style="font-weight: 800; font-size: 1rem; margin-bottom: 4px;">Studio Profile</div>
+                    <div style="font-size: 0.82rem; color: var(--text-muted);">SoundSphere Master Audio Suite • Pro Studio Edition</div>
+                </div>
+                
+                <div style="background: rgba(128, 128, 128, 0.08); border-radius: var(--radius-md); padding: 16px; border: 1px solid var(--border-velvet);">
+                    <div style="font-weight: 800; font-size: 1rem; margin-bottom: 4px;">Data & Local Files Storage</div>
+                    <div style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 14px;">
+                        Reset all application data, clear custom SoundSpaces, remove imported local audio files, and restore default tracks catalog.
+                    </div>
+                    <button class="btn-danger" id="btnResetAllData" style="background: #ef4444; color: #ffffff; border: none; border-radius: var(--radius-full); padding: 9px 20px; font-weight: 800; font-size: 0.84rem; cursor: pointer; display: flex; align-items: center; gap: 8px; transition: transform 0.15s ease;">
+                        <svg viewBox="0 0 24 24" style="width: 16px; height: 16px; fill: currentColor;"><path d="M12 5V1L7 6l5 5V7c3.31 0 6 2.69 6 6s-2.69 6-6 6-6-2.69-6-6H4c0 4.42 3.58 8 8 8s8-3.58 8-8-3.58-8-8-8z"/></svg>
+                        <span>Reset Studio Data & Files</span>
+                    </button>
+                </div>
+            </div>
+            <div class="modal-actions">
+                <button class="btn-secondary" id="btnCloseSettingsAction">Done</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notifications Container -->
     <div class="toast-container" id="toastContainer"></div>
 
-    <!-- Application Scripts -->
+    <!-- Application Script Modules -->
     <script src="js/audio-synthesizer.js"></script>
-    <script src="js/playlist.js"></script>
+    <script src="js/soundsphere-data.js"></script>
     <script src="js/visualizer.js"></script>
     <script src="js/player.js"></script>
     <script src="js/app.js"></script>

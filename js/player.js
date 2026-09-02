@@ -1,31 +1,37 @@
 /**
- * Core Audio Player Controller
- * Coordinates HTML5 Audio, Web Audio API, Equalizer, Synthesizer, and Visualizer
+ * Spotify Player Controller
+ * Coordinates HTML5 Audio, Procedural Web Audio Synthesizer, 3-Band Equalizer,
+ * Real-time Spectrum Visualizer, Synced Lyrics, and Queue Management.
  */
 class PlayerController {
-    constructor(playlistManager, visualizer) {
-        this.playlist = playlistManager;
+    constructor(dataStore, visualizer) {
+        this.dataStore = dataStore;
         this.visualizer = visualizer;
-        
-        // HTML5 Audio Element for local file playback
+
+        // Current Playback Context
+        this.currentPlaylistId = 'top-hits';
+        this.playlistTracks = [];
+        this.currentIndex = 0;
+        this.currentTrack = null;
+        this.customQueue = []; // Tracks explicitly queued by user (Up Next)
+
+        // Audio engines
         this.audioEl = new Audio();
         this.audioEl.crossOrigin = 'anonymous';
-
-        // Synthesizer Engine for procedural built-in music
         this.synthEngine = new SynthesizerEngine();
 
-        // Web Audio Context & Graph
+        // Web Audio Graph
         this.audioCtx = null;
         this.analyserNode = null;
         this.sourceNode = null;
         this.gainNode = null;
 
-        // Equalizer filters: Bass, Mid, Treble
+        // 3-Band Equalizer filters
         this.eqBass = null;
         this.eqMid = null;
         this.eqTreble = null;
 
-        // State flags
+        // Playback Flags
         this.isPlaying = false;
         this.isMuted = false;
         this.volume = 0.8;
@@ -39,8 +45,28 @@ class PlayerController {
         this.onTimeUpdate = null;
         this.onVolumeChange = null;
         this.onModeChange = null;
+        this.onQueueChange = null;
 
+        this.initPlaylist('top-hits');
         this.setupAudioListeners();
+    }
+
+    initPlaylist(playlistId, startTrackId = null) {
+        this.currentPlaylistId = playlistId;
+        this.playlistTracks = this.dataStore.getPlaylistTracks(playlistId);
+
+        if (this.playlistTracks.length === 0) {
+            this.playlistTracks = this.dataStore.getAllTracks();
+        }
+
+        if (startTrackId) {
+            const idx = this.playlistTracks.findIndex(t => t.id === startTrackId);
+            this.currentIndex = idx !== -1 ? idx : 0;
+        } else {
+            this.currentIndex = 0;
+        }
+
+        this.currentTrack = this.playlistTracks[this.currentIndex] || null;
     }
 
     initAudioContext() {
@@ -49,12 +75,12 @@ class PlayerController {
         const AudioContextClass = window.AudioContext || window.webkitAudioContext;
         this.audioCtx = new AudioContextClass();
 
-        // Analyser Node for visualizer
+        // Spectrum Analyser
         this.analyserNode = this.audioCtx.createAnalyser();
         this.analyserNode.fftSize = 256;
         this.analyserNode.smoothingTimeConstant = 0.8;
 
-        // Equalizer Filters (3-band graphic equalizer)
+        // Equalizer Biquad Filters
         this.eqBass = this.audioCtx.createBiquadFilter();
         this.eqBass.type = 'lowshelf';
         this.eqBass.frequency.value = 250;
@@ -82,10 +108,10 @@ class PlayerController {
         this.analyserNode.connect(this.gainNode);
         this.gainNode.connect(this.audioCtx.destination);
 
-        // Connect Synth Engine to EQ input
+        // Connect Synth Engine
         this.synthEngine.init(this.audioCtx, this.eqBass);
         this.synthEngine.onProgressUpdate = (current, total) => {
-            if (this.getCurrentTrack().sourceType === 'synth') {
+            if (this.currentTrack && this.currentTrack.sourceType === 'synth') {
                 if (this.onTimeUpdate) this.onTimeUpdate(current, total);
             }
         };
@@ -98,7 +124,7 @@ class PlayerController {
             this.sourceNode = this.audioCtx.createMediaElementSource(this.audioEl);
             this.sourceNode.connect(this.eqBass);
         } catch (e) {
-            console.warn("MediaElementSource connection info:", e);
+            console.warn("MediaElementSource connection:", e);
         }
 
         // Connect Visualizer
@@ -109,9 +135,9 @@ class PlayerController {
 
     setupAudioListeners() {
         this.audioEl.addEventListener('timeupdate', () => {
-            if (this.getCurrentTrack().sourceType === 'file') {
+            if (this.currentTrack && this.currentTrack.sourceType === 'file') {
                 if (this.onTimeUpdate) {
-                    this.onTimeUpdate(this.audioEl.currentTime, this.audioEl.duration || 0);
+                    this.onTimeUpdate(this.audioEl.currentTime, this.audioEl.duration || 180);
                 }
             }
         });
@@ -121,21 +147,79 @@ class PlayerController {
         });
 
         this.audioEl.addEventListener('loadedmetadata', () => {
-            const track = this.getCurrentTrack();
-            if (track.sourceType === 'file') {
-                track.duration = this.audioEl.duration;
-                if (this.onTrackChange) this.onTrackChange(track);
+            if (this.currentTrack && this.currentTrack.sourceType === 'file') {
+                this.currentTrack.duration = Math.round(this.audioEl.duration) || 180;
+                if (this.onTrackChange) this.onTrackChange(this.currentTrack);
             }
         });
     }
 
     getCurrentTrack() {
-        return this.playlist.getCurrentTrack();
+        return this.currentTrack || (this.playlistTracks && this.playlistTracks[0]) || null;
     }
 
-    loadTrack(index) {
-        this.playlist.setCurrentIndex(index);
+    getQueue() {
+        const queue = [...this.customQueue];
+        if (!this.playlistTracks || this.playlistTracks.length === 0) return queue;
+        // Next upcoming tracks in active playlist
+        for (let i = 1; i <= 5; i++) {
+            const nextIdx = (this.currentIndex + i) % this.playlistTracks.length;
+            const t = this.playlistTracks[nextIdx];
+            if (t && !queue.some(q => q.id === t.id)) {
+                queue.push(t);
+            }
+        }
+        return queue;
+    }
+
+    addToQueue(track) {
+        this.customQueue.push(track);
+        if (this.onQueueChange) this.onQueueChange(this.getQueue());
+    }
+
+    removeFromQueue(index) {
+        if (index >= 0 && index < this.customQueue.length) {
+            this.customQueue.splice(index, 1);
+            if (this.onQueueChange) this.onQueueChange(this.getQueue());
+        }
+    }
+
+    clearCustomQueue() {
+        this.customQueue = [];
+        if (this.onQueueChange) this.onQueueChange(this.getQueue());
+    }
+
+    playTrack(track, playlistId = null) {
+        if (playlistId) {
+            this.currentPlaylistId = playlistId;
+            this.playlistTracks = this.dataStore.getPlaylistTracks(playlistId);
+        }
+
+        const idx = this.playlistTracks.findIndex(t => t.id === track.id);
+        if (idx !== -1) {
+            this.currentIndex = idx;
+        } else {
+            this.playlistTracks.push(track);
+            this.currentIndex = this.playlistTracks.length - 1;
+        }
+
+        this.currentTrack = track;
+        this.loadCurrentTrack();
+        this.play();
+    }
+
+    playPlaylist(playlistId, startIndex = 0) {
+        this.initPlaylist(playlistId);
+        if (this.playlistTracks.length === 0) return;
+        this.currentIndex = Math.max(0, Math.min(this.playlistTracks.length - 1, startIndex));
+        this.currentTrack = this.playlistTracks[this.currentIndex];
+        this.loadCurrentTrack();
+        this.play();
+    }
+
+    loadCurrentTrack() {
         const track = this.getCurrentTrack();
+        if (!track) return;
 
         if (this.audioCtx && this.audioCtx.state === 'suspended') {
             this.audioCtx.resume();
@@ -143,7 +227,8 @@ class PlayerController {
 
         if (track.sourceType === 'synth') {
             this.audioEl.pause();
-            this.synthEngine.loadTrack(track.id);
+            const profileKey = track.synthProfile || 'synth-synthwave';
+            this.synthEngine.loadTrack(profileKey);
         } else if (track.sourceType === 'file') {
             this.synthEngine.stop();
             this.audioEl.src = track.fileUrl;
@@ -158,27 +243,31 @@ class PlayerController {
             this.onTrackChange(track);
         }
 
-        if (this.isPlaying) {
-            this.play();
-        } else {
-            if (this.onTimeUpdate) this.onTimeUpdate(0, track.duration || 0);
+        if (this.onQueueChange) {
+            this.onQueueChange(this.getQueue());
         }
     }
 
     play() {
+        const track = this.getCurrentTrack();
+        if (!track) {
+            this.isPlaying = false;
+            if (this.onPlayStateChange) this.onPlayStateChange(false);
+            return;
+        }
+
         this.initAudioContext();
         if (this.audioCtx.state === 'suspended') {
             this.audioCtx.resume();
         }
 
-        const track = this.getCurrentTrack();
         this.isPlaying = true;
 
         if (track.sourceType === 'synth') {
             this.synthEngine.play();
         } else {
             this.audioEl.play().catch(err => {
-                console.error("Audio playback error:", err);
+                console.warn("Audio playback note:", err);
             });
         }
 
@@ -195,10 +284,12 @@ class PlayerController {
         const track = this.getCurrentTrack();
         this.isPlaying = false;
 
-        if (track.sourceType === 'synth') {
-            this.synthEngine.pause();
-        } else {
-            this.audioEl.pause();
+        if (track) {
+            if (track.sourceType === 'synth') {
+                this.synthEngine.pause();
+            } else {
+                this.audioEl.pause();
+            }
         }
 
         if (this.visualizer) {
@@ -219,35 +310,68 @@ class PlayerController {
     }
 
     next() {
-        const nextIdx = this.playlist.getNextIndex(this.isShuffle);
-        this.loadTrack(nextIdx);
+        // If user has custom queued tracks, take the top one
+        if (this.customQueue.length > 0) {
+            const nextQueuedTrack = this.customQueue.shift();
+            this.currentTrack = nextQueuedTrack;
+            this.loadCurrentTrack();
+            this.play();
+            return;
+        }
+
+        if (this.playlistTracks.length === 0) return;
+
+        if (this.isShuffle) {
+            let nextIdx;
+            if (this.playlistTracks.length > 1) {
+                do {
+                    nextIdx = Math.floor(Math.random() * this.playlistTracks.length);
+                } while (nextIdx === this.currentIndex);
+            } else {
+                nextIdx = 0;
+            }
+            this.currentIndex = nextIdx;
+        } else {
+            this.currentIndex = (this.currentIndex + 1) % this.playlistTracks.length;
+        }
+
+        this.currentTrack = this.playlistTracks[this.currentIndex];
+        this.loadCurrentTrack();
         this.play();
     }
 
     prev() {
-        // If track played > 3 seconds, replay track, else go to previous
-        const currentTime = this.getCurrentTrack().sourceType === 'synth' 
+        const curTime = this.getCurrentTrack().sourceType === 'synth' 
             ? this.synthEngine.currentTime 
             : this.audioEl.currentTime;
 
-        if (currentTime > 3) {
+        // If played more than 3 seconds, replay from start of track
+        if (curTime > 3) {
             this.seek(0);
-        } else {
-            const prevIdx = this.playlist.getPrevIndex();
-            this.loadTrack(prevIdx);
-            this.play();
+            return;
         }
+
+        if (this.playlistTracks.length === 0) return;
+
+        this.currentIndex = (this.currentIndex - 1 + this.playlistTracks.length) % this.playlistTracks.length;
+        this.currentTrack = this.playlistTracks[this.currentIndex];
+        this.loadCurrentTrack();
+        this.play();
     }
 
     seek(seconds) {
         const track = this.getCurrentTrack();
+        const duration = track.duration || 180;
+        const targetSeconds = Math.max(0, Math.min(duration, seconds));
+
         if (track.sourceType === 'synth') {
-            this.synthEngine.seek(seconds);
+            this.synthEngine.seek(targetSeconds);
         } else {
-            this.audioEl.currentTime = seconds;
+            this.audioEl.currentTime = targetSeconds;
         }
+
         if (this.onTimeUpdate) {
-            this.onTimeUpdate(seconds, track.duration);
+            this.onTimeUpdate(targetSeconds, duration);
         }
     }
 
@@ -297,15 +421,6 @@ class PlayerController {
         return this.repeatMode;
     }
 
-    setPlaybackRate(rate) {
-        this.playbackRate = rate;
-        this.audioEl.playbackRate = rate;
-        if (this.getCurrentTrack().sourceType === 'synth') {
-            const baseTempo = this.synthEngine.trackProfiles[this.getCurrentTrack().id]?.bpm || 120;
-            this.synthEngine.tempo = baseTempo * rate;
-        }
-    }
-
     setEqualizer(bassGain, midGain, trebleGain) {
         this.initAudioContext();
         if (this.eqBass) this.eqBass.gain.setTargetAtTime(bassGain, this.audioCtx.currentTime, 0.05);
@@ -317,11 +432,11 @@ class PlayerController {
         if (this.repeatMode === 'one') {
             this.seek(0);
             this.play();
-        } else if (this.repeatMode === 'all') {
+        } else if (this.repeatMode === 'all' || this.customQueue.length > 0) {
             this.next();
         } else {
             // 'off'
-            if (this.playlist.currentIndex < this.playlist.tracks.length - 1) {
+            if (this.currentIndex < this.playlistTracks.length - 1) {
                 this.next();
             } else {
                 this.pause();

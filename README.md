@@ -1,46 +1,52 @@
-# 🎵 AuraBeats - Modern Glassmorphic Web Music Player
-> **CodeAlpha Frontend Internship Project**
+# 🌌 SoundSphere - 3D Audio Space & Streaming Studio
+> **Next-Gen Minimalist OLED Velvet Web Audio Studio & Streaming Experience**
 
 [![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)](https://developer.mozilla.org/en-US/docs/Web/HTML)
 [![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)](https://developer.mozilla.org/en-US/docs/Web/CSS)
 [![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
+[![SoundSphere](https://img.shields.io/badge/SoundSphere-00FF87?style=for-the-badge&logo=audio&logoColor=black)](https://github.com)
 [![Web Audio API](https://img.shields.io/badge/Web%20Audio-API-purple?style=for-the-badge)](https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API)
 
-**AuraBeats** is an ultra-sleek, modern web music player engineered with clean vanilla web technologies, dynamic glassmorphic aesthetics, a procedural Web Audio API synthesizer engine, multi-mode real-time canvas visualizers, and a 3-band graphic equalizer with presets.
+**SoundSphere** is an ultra-modern 3D audio streaming platform and studio engineered with a **Minimalist OLED Velvet** aesthetic: deep pitch-black canvases (`#050507`), vibrant electric mint & cyan gradients (`#00ff87` to `#60efff`), translucent frosted velvet surfaces, a floating bottom player dock, real-time procedural synthesizer audio, synchronized karaoke lyrics, 3-band studio equalizer, and multi-mode spectrum visualizers.
 
 ---
 
-## 🌟 Visual Showcase
+## ✨ Studio Architecture & UI / UX Features
 
-### 1. Interface & Real-time Neon Visualizer
-![AuraBeats Player Interface](assets/screenshots/playing_visualizer_1788180206537.png)
+### 1. 🌌 Minimalist OLED Velvet Design System
+- **OLED Surface Palette**: Deep pitch-black base (`#050507`), frosted velvet glass panels (`rgba(13, 13, 18, 0.82)` with `backdrop-filter: blur(28px)`), and thin luminous borders.
+- **Electric Accents**: Luminous mint (`#00ff87`) and cyan (`#60efff`) neon gradients, glowing circular play buttons with hover elevation, and animated frequency equalizing bars.
+- **Floating Studio Dock**: Sleek frosted glass bottom player bar floating seamlessly with high-precision seekbar, volume slider, mute, and lyrics/equalizer controls.
 
-### 2. Radial Frequency Spectrum Mode
-![Radial Visualizer](assets/screenshots/radial_visualizer_1788180555518.png)
+### 2. 🗂️ 3-Column Studio Dashboard
+- **Left Sidebar**:
+  - Custom SoundSphere Orbital Concentric Soundwave Sphere logo.
+  - Quick Navigation (*Home Studio*, *Explore Spaces*).
+  - Pinned **Liked SoundSpace** with iridescent mint-cyan-violet gradient.
+  - Curated SoundSpaces (*SoundSphere Master Hits*, *Midnight Lo-Fi Lab*, *Orbital Synth Odyssey*, *Cybernetic Night Flow*, *Spatial Focus Flow*, *Voltage Rock Stage*).
+  - Custom SoundSpace Creator with custom titles and descriptions.
+  - Local Audio Import Zone for drag-and-drop `.mp3`, `.wav`, and `.flac` files.
+- **Center Canvas (SPA Stage)**:
+  - Dynamic ambient radiance backdrop reacting smoothly to the active space.
+  - Top Navbar with Lossless 24-bit studio format badge, search studio pill, history navigation, and shortcuts modal.
+  - **Home Studio**: Dynamic time-aware greeting, 6 Quick Jump SoundSpaces, and carousels (*Featured SoundSpaces*, *Master Audio Tracks*, *Top Creators*).
+  - **Explore Spaces**: Studio category cards with vibrant gradient backdrops + instant real-time query search.
+  - **SoundSpace View**: Hero banner with dominant glow, creator metadata, action bar, and high-contrast track table with BPM and audio format indicators.
+  - **Artist Studio**: Verified creator statistics, popular tracks, and discography.
+  - **Live Synced Lyrics & Visualizer**: Synced scrolling karaoke lyrics with luminous active line glow + 60 FPS Canvas spectrum analyzer (*Neon Bars*, *Radial Core*, *Waveform*).
+- **Right Studio Monitor Drawer**:
+  - Large Now Playing album art and track metadata.
+  - "About the Artist" bio card with monthly listener metrics.
+  - **Up Next Queue** manager (reorder, play now, clear queue).
+  - **3-Band Graphic Equalizer** with studio presets (*Flat*, *Bass Boost*, *Vocal*, *Club Electronic*, *Rock Stage*).
 
-### 3. Keyboard Shortcuts Popover
-![Keyboard Shortcuts](assets/screenshots/shortcuts_popover_1788180415338.png)
+### 3. 🎹 Multi-Genre Procedural Audio Synthesizer
+- Built-in Web Audio API synthesis across 8 musical genres (*Synthwave*, *Lo-Fi*, *Cyberpunk*, *Cosmic Ambient*, *Deep House*, *Electro-Funk*, *Rock*, *Focus*) with instant playback and zero CDN dependencies.
+- Drag & drop local music files directly from your computer into your library.
 
 ---
 
-## ✨ Key Features
-
-- 🎹 **Procedural Web Audio Synthesizer**: Generates 4 full, dynamic original tracks (*Synthwave*, *Lofi Chill*, *Cosmic Ambient*, and *Electro-Funk*) using multi-oscillator Web Audio API synthesis—no external audio files or internet connection required!
-- 📁 **Local Audio File Import**: Drag and drop or browse to load your own `.mp3`, `.wav`, `.ogg`, and `.flac` files directly into your playlist queue.
-- 🌈 **Dynamic Reactive Ambient Glow**: The background aura fluidly morphs its glowing color gradients to match each track's distinctive aesthetic palette.
-- 🎚️ **3-Band Graphic Equalizer**: Precise real-time audio shaping across **Bass (250Hz)**, **Mid (1.5kHz)**, and **Treble (4kHz)** with presets (*Flat*, *Bass Boost*, *Vocal*, *Electronic*, *Rock*).
-- 📊 **60 FPS Spectrum Visualizer**: Switch smoothly between **Bars**, **Radial**, and **Waveform** visualization modes.
-- 💽 **Interactive Vinyl Disc**: Authentically spins and slides out dynamically when music is actively playing.
-- 🔁 **Playback Modes**: Full support for Shuffle, Repeat All, and Repeat One.
-- ⚡ **Variable Speed Control**: Change playback speed on the fly (0.75x, 1.0x, 1.25x, 1.5x, 2.0x).
-- ❤️ **Favorites & Persistence**: Mark songs as favorites with instant `localStorage` persistence.
-- 🔍 **Live Search Filter**: Instant real-time filtering through playlist tracks and artists.
-- ⌨️ **Desktop Keyboard Shortcuts**: Power-user friendly hotkeys for Space (Play/Pause), N (Next), P (Prev), Arrows (Seek & Volume), M (Mute), L (Like), and S (Shuffle).
-- 📱 **Fully Responsive Glassmorphic UI**: Gorgeous CSS backdrop-filter blur effects designed to adapt gracefully from mobile screens to 4K displays.
-
----
-
-## ⌨️ Keyboard Shortcuts Reference
+## ⌨️ Studio Keyboard Shortcuts
 
 | Key | Action |
 | :---: | :--- |
@@ -50,8 +56,10 @@
 | <kbd>↑</kbd> / <kbd>↓</kbd> | Volume Up / Down (+/- 5%) |
 | <kbd>←</kbd> / <kbd>→</kbd> | Seek Backward / Forward (5s) |
 | <kbd>M</kbd> | Toggle Mute |
-| <kbd>L</kbd> | Toggle Like / Favorite |
+| <kbd>L</kbd> | Save to Liked SoundSpace |
 | <kbd>S</kbd> | Toggle Shuffle Mode |
+| <kbd>T</kbd> | Toggle Synced Lyrics & Visualizer |
+| <kbd>Esc</kbd> | Close Modals & Drawers |
 
 ---
 
@@ -66,37 +74,28 @@ Music_Player/
 │   │   ├── lofi.jpg
 │   │   └── synthwave.jpg
 │   └── screenshots/
-│       ├── initial_loaded_page_1788180131433.png
-│       ├── playback_started_1788180163878.png
-│       ├── playing_visualizer_1788180206537.png
-│       ├── radial_visualizer_1788180555518.png
-│       └── shortcuts_popover_1788180415338.png
 ├── css/
-│   └── style.css            # Responsive glassmorphism & neon theme
+│   └── style.css              # Minimalist OLED Velvet Design System
 ├── js/
-│   ├── app.js               # Application orchestrator & DOM bindings
-│   ├── audio-synthesizer.js # Web Audio API procedural music engine
-│   ├── player.js            # Playback controller, EQ filters, Web Audio graph
-│   ├── playlist.js          # Playlist model, search, local file handler
-│   └── visualizer.js        # 60FPS multi-mode Canvas audio visualizer
-├── index.html               # Semantic HTML5 layout
-└── README.md                # Project documentation
+│   ├── app.js                 # SoundSphere SPA orchestrator, Lyrics engine
+│   ├── audio-synthesizer.js   # 8-Genre Procedural Web Audio engine
+│   ├── player.js              # Audio graph, Equalizer, Queue controller
+│   ├── soundsphere-data.js    # SoundSpaces, tracks, format tags, synced lyrics
+│   └── visualizer.js          # 60FPS multi-mode Canvas audio visualizer
+├── index.html                 # SoundSphere Studio HTML5 layout
+└── README.md                  # Project documentation
 ```
 
 ---
 
-## 🚀 Getting Started
+## 🚀 Running Locally
 
-### Option 1: Direct File Open
-Simply double-click `index.html` in your web browser.
+Open `index.html` directly in your web browser:
 
-### Option 2: Local HTTP Server (Recommended)
-Using Python:
 ```bash
+# Python
 python -m http.server 3000
-```
-Using Node.js:
-```bash
+
+# Node.js
 npx serve .
 ```
-Then visit `http://localhost:3000` in your web browser.

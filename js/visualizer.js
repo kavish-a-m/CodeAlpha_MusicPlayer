@@ -1,15 +1,16 @@
 /**
- * Canvas Audio Visualizer
- * Real-time reactive spectrum visualizer with multiple dynamic visual modes
+ * Spotify Canvas Audio Visualizer
+ * Real-time reactive spectrum visualizer supporting Neon Bars, Radial Spectrum, and Smooth Waveform.
  */
 class AudioVisualizer {
     constructor(canvasElement) {
         this.canvas = canvasElement;
+        if (!this.canvas) return;
         this.ctx = canvasElement.getContext('2d');
         this.analyser = null;
         this.animationId = null;
         this.mode = 'bars'; // 'bars', 'circular', 'wave'
-        this.primaryColor = '#8b5cf6';
+        this.primaryColor = '#1ed760';
         this.secondaryColor = '#06b6d4';
         this.isRunning = false;
 
@@ -18,7 +19,7 @@ class AudioVisualizer {
     }
 
     setColors(primary, secondary) {
-        this.primaryColor = primary || '#8b5cf6';
+        this.primaryColor = primary || '#1ed760';
         this.secondaryColor = secondary || '#06b6d4';
     }
 
@@ -29,13 +30,16 @@ class AudioVisualizer {
     }
 
     resize() {
+        if (!this.canvas) return;
         const rect = this.canvas.getBoundingClientRect();
         const dpr = window.devicePixelRatio || 1;
-        this.canvas.width = rect.width * dpr;
-        this.canvas.height = rect.height * dpr;
-        this.ctx.scale(dpr, dpr);
-        this.displayWidth = rect.width;
-        this.displayHeight = rect.height;
+        this.canvas.width = (rect.width || 400) * dpr;
+        this.canvas.height = (rect.height || 160) * dpr;
+        if (this.ctx) {
+            this.ctx.scale(dpr, dpr);
+        }
+        this.displayWidth = rect.width || 400;
+        this.displayHeight = rect.height || 160;
     }
 
     connectAnalyser(analyserNode) {
@@ -71,13 +75,11 @@ class AudioVisualizer {
         this.animationId = requestAnimationFrame(() => this.renderLoop());
 
         if (!this.analyser) {
-            // Draw idle gentle pulsing wave if no analyser connected
             this.drawIdleState();
             return;
         }
 
         this.analyser.getByteFrequencyData(this.dataArray);
-
         this.ctx.clearRect(0, 0, this.displayWidth, this.displayHeight);
 
         switch (this.mode) {
@@ -105,7 +107,7 @@ class AudioVisualizer {
         this.ctx.lineWidth = 2;
 
         for (let x = 0; x < w; x += 4) {
-            const y = h / 2 + Math.sin(x * 0.02 + time) * 10;
+            const y = h / 2 + Math.sin(x * 0.02 + time) * 8;
             if (x === 0) this.ctx.moveTo(x, y);
             else this.ctx.lineTo(x, y);
         }
@@ -115,34 +117,33 @@ class AudioVisualizer {
     drawNeonBars() {
         const w = this.displayWidth;
         const h = this.displayHeight;
-        const count = 48;
-        const barWidth = (w / count) - 3;
+        const count = 42;
+        const barWidth = Math.max(3, (w / count) - 4);
 
         const gradient = this.ctx.createLinearGradient(0, h, 0, 0);
         gradient.addColorStop(0, this.primaryColor);
-        gradient.addColorStop(0.6, this.secondaryColor);
+        gradient.addColorStop(0.7, this.secondaryColor);
         gradient.addColorStop(1, '#ffffff');
 
         for (let i = 0; i < count; i++) {
             const sampleIdx = Math.floor(i * (this.bufferLength / count) * 0.7);
             const value = this.dataArray[sampleIdx] || 0;
-            const barHeight = Math.max(4, (value / 255) * h * 0.92);
-            const x = i * (barWidth + 3);
+            const barHeight = Math.max(3, (value / 255) * h * 0.9);
+            const x = i * (barWidth + 4);
             const y = h - barHeight;
 
-            // Bar fill
             this.ctx.fillStyle = gradient;
             this.ctx.beginPath();
             if (this.ctx.roundRect) {
-                this.ctx.roundRect(x, y, barWidth, barHeight, [4, 4, 0, 0]);
+                this.ctx.roundRect(x, y, barWidth, barHeight, [3, 3, 0, 0]);
             } else {
                 this.ctx.rect(x, y, barWidth, barHeight);
             }
             this.ctx.fill();
 
-            // Glowing top cap
+            // Highlight top cap
             this.ctx.fillStyle = '#ffffff';
-            this.ctx.fillRect(x, y, barWidth, 2);
+            this.ctx.fillRect(x, y, barWidth, 1.5);
         }
     }
 
@@ -152,12 +153,12 @@ class AudioVisualizer {
         const centerX = w / 2;
         const centerY = h / 2;
         const radius = Math.min(centerX, centerY) * 0.45;
-        const bars = 64;
+        const bars = 56;
 
         for (let i = 0; i < bars; i++) {
             const sampleIdx = Math.floor(i * (this.bufferLength / bars) * 0.7);
             const val = this.dataArray[sampleIdx] || 0;
-            const barLen = (val / 255) * (radius * 0.9);
+            const barLen = (val / 255) * (radius * 0.85);
             const angle = (i / bars) * Math.PI * 2;
 
             const xStart = centerX + Math.cos(angle) * radius;
@@ -174,7 +175,7 @@ class AudioVisualizer {
             this.ctx.stroke();
         }
 
-        // Inner glowing core
+        // Core glow
         this.ctx.beginPath();
         this.ctx.arc(centerX, centerY, radius - 4, 0, Math.PI * 2);
         this.ctx.strokeStyle = this.primaryColor + '66';
@@ -186,15 +187,14 @@ class AudioVisualizer {
         const w = this.displayWidth;
         const h = this.displayHeight;
 
-        // Waveform time domain data
         const timeData = new Uint8Array(this.bufferLength);
         this.analyser.getByteTimeDomainData(timeData);
 
         this.ctx.beginPath();
-        this.ctx.lineWidth = 3;
-        this.ctx.strokeStyle = this.secondaryColor;
-        this.ctx.shadowColor = this.primaryColor;
-        this.ctx.shadowBlur = 12;
+        this.ctx.lineWidth = 2.5;
+        this.ctx.strokeStyle = this.primaryColor;
+        this.ctx.shadowColor = this.secondaryColor;
+        this.ctx.shadowBlur = 8;
 
         const sliceWidth = w / this.bufferLength;
         let x = 0;
@@ -212,7 +212,7 @@ class AudioVisualizer {
         }
 
         this.ctx.stroke();
-        this.ctx.shadowBlur = 0; // reset
+        this.ctx.shadowBlur = 0;
     }
 }
 
